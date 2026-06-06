@@ -65,4 +65,10 @@ export class UsersService {
         const [deletedUser] = this.users.splice(index, 1);
         return deletedUser;
     }
+
+    uploadImage(id: number, filename: string): User {
+        const user = this.findOne(id);
+        user.image = filename;
+        return user;
+    }
 }
